@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VINOX BOT ⚡</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@300;400;700;900&family=Rajdhani:wght@300;400;600;700&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            background: 
+                radial-gradient(circle at 20% 50%, rgba(255, 0, 0, 0.2) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(139, 0, 0, 0.2) 0%, transparent 50%),
+                radial-gradient(circle at 40% 80%, rgba(255, 0, 0, 0.1) 0%, transparent 50%),
+                linear-gradient(135deg, #000000 0%, #0a0000 25%, #000000 50%, #000a00 75%, #000000 100%);
+            background-size: 100% 100%, 100% 100%, 100% 100%, 100% 100%;
+            background-attachment: fixed;
+            font-family: 'Rajdhani', 'Orbitron', monospace;
+            color: #fff;
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+        
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                repeating-linear-gradient(
+                    0deg,
+                    transparent,
+                    transparent 2px,
+                    rgba(255, 0, 0, 0.03) 2px,
+                    rgba(255, 0, 0, 0.03) 4px
+                );
+            pointer-events: none;
+            z-index: 1;
+        }
+        
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 40px 20px;
+            position: relative;
+            z-index: 10;
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 60px;
+            position: relative;
+        }
+        
+        .logo {
+            font-size: 4.5rem;
+            font-weight: 900;
+            font-family: 'Orbitron', monospace;
+            background: linear-gradient(45deg, #ff0000, #ff6666, #ff0000, #cc0000);
+            background-size: 400% 400%;
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: gradientFlow 3s ease-in-out infinite;
+            margin-bottom: 15px;
+            letter-spacing: 3px;
+            filter: drop-shadow(0 0 20px rgba(255, 0, 0, 0.5));
+        }
+        
+        @keyframes gradientFlow {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+        
+        .subtitle {
+            font-size: 1.3rem;
+            color: #999999;
+            font-weight: 300;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            opacity: 0.8;
+        }
+        
+        .pricing-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+        
+        .price-card {
+            background: linear-gradient(145deg, 
+                rgba(10, 10, 10, 0.9), 
+                rgba(20, 0, 0, 0.9)
+            );
+            border: 1px solid rgba(255, 0, 0, 0.3);
+            border-radius: 20px;
+            padding: 40px 30px;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            cursor: pointer;
+            backdrop-filter: blur(10px);
+        }
+        
+        .price-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, 
+                transparent, 
+                rgba(255, 0, 0, 0.1), 
+                transparent
+            );
+            transition: left 0.5s ease;
+        }
+        
+        .price-card:hover {
+            transform: translateY(-10px);
+            border-color: #ff0000;
+            box-shadow: 
+                0 20px 40px rgba(255, 0, 0, 0.2),
+                0 0 20px rgba(255, 0, 0, 0.3),
+                inset 0 0 20px rgba(255, 0, 0, 0.05);
+        }
+        
+        .price-card:hover::before {
+            left: 100%;
+        }
+        
+        .card-period {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: #ffffff;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        
+        .card-price {
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: #ff0000;
+            text-align: center;
+            margin-bottom: 25px;
+            font-family: 'Orbitron', monospace;
+        }
+        
+        .gem-icon {
+            color: #ffd700;
+            margin-left: 8px;
+            filter: drop-shadow(0 0 5px #ffd700);
+        }
+        
+        .card-features {
+            list-style: none;
+            margin: 20px 0;
+        }
+        
+        .card-features li {
+            padding: 8px 0;
+            color: #cccccc;
+            position: relative;
+            padding-right: 20px;
+        }
+        
+        .card-features li::before {
+            content: '•';
+            color: #ff0000;
+            position: absolute;
+            right: 0;
+        }
+        
+        .select-btn {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(45deg, #ff0000, #cc0000);
+            border: none;
+            border-radius: 10px;
+            color: white;
+            font-size: 1.1rem;
+            font-weight: 600;
+            font-family: 'Rajdhani', sans-serif;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .select-btn:hover {
+            background: linear-gradient(45deg, #ff3333, #ff0000);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(255, 0, 0, 0.3);
+        }
+        
+        .panel-card {
+            background: linear-gradient(145deg, 
+                rgba(0, 10, 0, 0.9), 
+                rgba(0, 20, 0, 0.9)
+            );
+            border: 1px solid rgba(0, 255, 0, 0.3);
+            border-radius: 20px;
+            padding: 40px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            backdrop-filter: blur(10px);
+            transition: all 0.4s ease;
+            cursor: pointer;
+        }
+        
+        .panel-card:hover {
+            transform: translateY(-5px);
+            border-color: #00ff00;
+            box-shadow: 
+                0 20px 40px rgba(0, 255, 0, 0.2),
+                0 0 20px rgba(0, 255, 0, 0.3);
+        }
+        
+        .panel-title {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #00ff00;
+            margin-bottom: 15px;
+            font-family: 'Orbitron', monospace;
+        }
+        
+        .panel-subtitle {
+            font-size: 1.2rem;
+            color: #cccccc;
+            margin-bottom: 25px;
+        }
+        
+        .contact-btn {
+            padding: 15px 40px;
+            background: linear-gradient(45deg, #00ff00, #00cc00);
+            border: none;
+            border-radius: 10px;
+            color: #000;
+            font-size: 1.2rem;
+            font-weight: 700;
+            font-family: 'Rajdhani', sans-serif;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .contact-btn:hover {
+            background: linear-gradient(45deg, #33ff33, #00ff00);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(0, 255, 0, 0.3);
+        }
+        
+        .floating-particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 2;
+        }
+        
+        .particle {
+            position: absolute;
+            width: 2px;
+            height: 2px;
+            background: #ff0000;
+            border-radius: 50%;
+            animation: float 8s linear infinite;
+            opacity: 0.6;
+        }
+        
+        @keyframes float {
+            0% {
+                transform: translateY(100vh) translateX(0);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100px) translateX(100px);
+                opacity: 0;
+            }
+        }
+        
+        .premium-badge {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            background: linear-gradient(45deg, #ff0000, #ff6600);
+            color: white;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        @media (max-width: 768px) {
+            .logo {
+                font-size: 3rem;
+            }
+            
+            .subtitle {
+                font-size: 1rem;
+                letter-spacing: 2px;
+            }
+            
+            .pricing-container {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+            
+            .price-card {
+                padding: 30px 20px;
+            }
+            
+            .container {
+                padding: 20px 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="floating-particles">
+        <div class="particle" style="left: 10%; animation-delay: 0s; animation-duration: 6s;"></div>
+        <div class="particle" style="left: 20%; animation-delay: 2s; animation-duration: 8s;"></div>
+        <div class="particle" style="left: 30%; animation-delay: 4s; animation-duration: 7s;"></div>
+        <div class="particle" style="left: 40%; animation-delay: 1s; animation-duration: 9s;"></div>
+        <div class="particle" style="left: 50%; animation-delay: 3s; animation-duration: 6s;"></div>
+        <div class="particle" style="left: 60%; animation-delay: 5s; animation-duration: 8s;"></div>
+        <div class="particle" style="left: 70%; animation-delay: 2.5s; animation-duration: 7s;"></div>
+        <div class="particle" style="left: 80%; animation-delay: 4.5s; animation-duration: 9s;"></div>
+        <div class="particle" style="left: 90%; animation-delay: 1.5s; animation-duration: 6s;"></div>
+    </div>
+
+    <div class="container">
+        <header class="header">
+            <h1 class="logo">VINOX BOT</h1>
+            <p class="subtitle">Premium Gaming Experience</p>
+        </header>
+
+        <div class="pricing-container">
+            <div class="price-card" onclick="openTelegram()">
+                <div class="premium-badge">اليوم</div>
+                <div class="card-period">يوم واحد</div>
+                <div class="card-price">100<span class="gem-icon">💎</span></div>
+                <ul class="card-features">
+                    <li>وصول كامل للبوت</li>
+                    <li>دعم فني سريع</li>
+                    <li>تحديثات فورية</li>
+                </ul>
+                <button class="select-btn">اختيار الخطة</button>
+            </div>
+
+            <div class="price-card" onclick="openTelegram()">
+                <div class="premium-badge">الأسبوع</div>
+                <div class="card-period">أسبوع كامل</div>
+                <div class="card-price">500<span class="gem-icon">💎</span></div>
+                <ul class="card-features">
+                    <li>وصول كامل للبوت</li>
+                    <li>دعم فني مميز</li>
+                    <li>أولوية في التحديثات</li>
+                    <li>توفير 30%</li>
+                </ul>
+                <button class="select-btn">اختيار الخطة</button>
+            </div>
+
+            <div class="price-card" onclick="openTelegram()">
+                <div class="premium-badge">الشهر</div>
+                <div class="card-period">شهر كامل</div>
+                <div class="card-price">1500<span class="gem-icon">💎</span></div>
+                <ul class="card-features">
+                    <li>وصول كامل للبوت</li>
+                    <li>دعم فني VIP</li>
+                    <li>ميزات حصرية</li>
+                    <li>توفير 50%</li>
+                </ul>
+                <button class="select-btn">اختيار الخطة</button>
+            </div>
+        </div>
+
+        <div class="panel-card" onclick="openTelegram()">
+            <div class="panel-title">البانل المتقدم</div>
+            <div class="panel-subtitle">للحصول على سعر البانل والميزات الخاصة</div>
+            <button class="contact-btn">تواصل معنا</button>
+        </div>
+    </div>
+
+    <script>
+        function openTelegram() {
+            window.open('https://t.me/Vinox_xp', '_blank');
+        }
+
+        // تأثيرات بصرية متقدمة
+        document.addEventListener('DOMContentLoaded', function() {
+            // إنشاء جزيئات إضافية
+            const particlesContainer = document.querySelector('.floating-particles');
+            
+            for (let i = 0; i < 20; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.animationDelay = Math.random() * 8 + 's';
+                particle.style.animationDuration = (6 + Math.random() * 4) + 's';
+                particlesContainer.appendChild(particle);
+            }
+
+            // تأثير الحركة السلسة للكروت
+            const cards = document.querySelectorAll('.price-card, .panel-card');
+            
+            cards.forEach(card => {
+                card.addEventListener('mouseenter', function() {
+                    this.style.transform = 'translateY(-15px) scale(1.02)';
+                });
+                
+                card.addEventListener('mouseleave', function() {
+                    this.style.transform = 'translateY(0) scale(1)';
+                });
+            });
+
+            // تأثير النقر السلس
+            document.addEventListener('click', function(e) {
+                const ripple = document.createElement('div');
+                const rect = e.target.getBoundingClientRect();
+                const size = 60;
+                const x = e.clientX - rect.left - size / 2;
+                const y = e.clientY - rect.top - size / 2;
+                
+                ripple.style.cssText = `
+                    position: absolute;
+                    width: ${size}px;
+                    height: ${size}px;
+                    background: rgba(255, 0, 0, 0.3);
+                    border-radius: 50%;
+                    transform: scale(0);
+                    left: ${x}px;
+                    top: ${y}px;
+                    pointer-events: none;
+                    animation: rippleEffect 0.6s ease-out;
+                `;
+                
+                if (e.target.closest('.price-card, .panel-card, .select-btn, .contact-btn')) {
+                    const container = e.target.closest('.price-card, .panel-card, .select-btn, .contact-btn');
+                    container.style.position = 'relative';
+                    container.appendChild(ripple);
+                    
+                    setTimeout(() => ripple.remove(), 600);
+                }
+            });
+
+            // إضافة الأنيميشن للريبل
+            const style = document.createElement('style');
+            style.textContent = `
+                @keyframes rippleEffect {
+                    to {
+                        transform: scale(4);
+                        opacity: 0;
+                    }
+                }
+            `;
+            document.head.appendChild(style);
+        });
+    </script>
+</body>
+</html>
